@@ -4,8 +4,8 @@
   dest: dawn
   disable-submodules: true
 - type: archive
-  url: https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2
-  sha256: a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6
+  url: https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.8/mbedtls-3.6.8.tar.bz2
+  sha256: bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b
   dest: Wiicompiled/build/native-prebuilt-stage/_deps/mkw_mbedtls_upstream-src
 - type: archive
   url: https://github.com/libsdl-org/SDL/releases/download/release-3.4.20/SDL3-3.4.20.tar.gz
@@ -44,8 +44,8 @@
   sha256: 0a9c8e34352dad46006aa82836d5383bff9dc6bc9ce5a60553c05aa30e6ad1f9
   dest: Wiicompiled/build/native-prebuilt-stage/_deps/sqlite3-src
 - type: archive
-  url: https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
-  sha256: eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3
+  url: https://github.com/meta/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz
+  sha256: 2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8
   dest: Wiicompiled/build/native-prebuilt-stage/_deps/zstd-src
 - type: archive
   url: https://github.com/wolfpld/tracy/archive/refs/tags/v0.15.0.tar.gz

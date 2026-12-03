@@ -1,0 +1,21 @@
+diff --git a/Launcher/WiiCompiled.Setup.Linux/ProductCurrency.cs b/Launcher/WiiCompiled.Setup.Linux/ProductCurrency.cs
+index ffbd825..4120389 100644
+--- a/Launcher/WiiCompiled.Setup.Linux/ProductCurrency.cs
++++ b/Launcher/WiiCompiled.Setup.Linux/ProductCurrency.cs
+@@ -240,6 +240,7 @@ internal static class ProductCurrency
+     /// <summary>The path of <paramref name="resolved"/> inside <paramref name="root"/>, or null.</summary>
+     public static string? RelativeInside(string root, string resolved)
+     {
++        if (Directory.Exists(root) && root == resolved) return ".";
+         var prefix = root.EndsWith('/') ? root : root + "/";
+         if (!resolved.StartsWith(prefix, StringComparison.Ordinal) || resolved.Length == prefix.Length) return null;
+         var relative = resolved[prefix.Length..];
+@@ -339,7 +340,7 @@ internal static class ProductCurrencyProbe
+     private static Dictionary<string, string>? CollectInputs(ProductCurrencyOptions options, out string reason)
+     {
+         if (!OperatingSystem.IsLinux()) { reason = "only Linux installs are checked"; return null; }
+-        if (options.Sysroot is not null) { reason = "--sysroot contents are not tracked"; return null; }
++        //if (options.Sysroot is not null) { reason = "--sysroot contents are not tracked"; return null; }
+ 
+         // The AppImage runs this from <AppDir>/usr/bin, and its manifest sits at <AppDir>.
+         var resolvedRoot = RealPath(Path.Combine(AppContext.BaseDirectory, "..", ".."));

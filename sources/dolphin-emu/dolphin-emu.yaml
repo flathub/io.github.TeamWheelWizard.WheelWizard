@@ -9,6 +9,7 @@
     version-query: .shortrev
     timestamp-query: .date
 - type: patch
+  use-git: true
   paths:
     - patches/dolphin-emu/no-dirty-version.patch
     - patches/dolphin-emu/dolphin-emu-wrapper.patch

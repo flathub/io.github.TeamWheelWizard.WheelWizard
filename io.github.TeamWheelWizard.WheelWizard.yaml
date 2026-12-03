@@ -252,8 +252,10 @@ modules:
           -DDAWN_USE_WAYLAND=ON
           -DDAWN_USE_X11=ON
         RUSTFLAGS: -C link-arg=-fuse-ld=mold
+      no-debuginfo: true
     subdir: Wiicompiled
     build-commands:
+      - git apply ../sysroot-tracking.patch
       - mkdir -p "${FLATPAK_DEST}/extensions/backends/wiicompiled"
       # Set up the sysroot
       - |
@@ -564,6 +566,16 @@ modules:
         ../translator-cli
       - install -D -m0644 -t "${FLATPAK_DEST}/extensions/backends/wiicompiled/share/metainfo"
         "../${FLATPAK_ID}.Backend.Wiicompiled.metainfo.xml"
+      # Write the sync manifests
+      - |
+        set -eux
+
+        WIICOMP_DIR="${FLATPAK_DEST}/extensions/backends/wiicompiled"
+
+        . "${WIICOMP_DIR}/workspace/Launcher/build-cache.sh"
+
+        mkw_write_sync_manifest "${WIICOMP_DIR}/workspace"
+        mkw_write_sync_manifest "${WIICOMP_DIR}" .mkw-toolkit-manifest
     sources:
       - ./sources/Wiicompiled/nod.yaml
       - ./sources/Wiicompiled/cargo/nodtool-cargo-sources.json
