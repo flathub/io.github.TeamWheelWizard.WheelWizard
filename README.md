@@ -12,7 +12,7 @@ In order to update the source files, you can use the
 `update-sources.sh` script provided in this repository:
 
 ```sh
-$ ./update-sources.sh --dotnet <dotnet_version> --wii-dotnet <wiicompiled_dotnet_version>  --qt <qt_version> --dolphin <dolphin_tag> --commit <wheelwizard_commit> --wii-commit <wiicompiled_commit> --nod-commit <nodtool_commit> --dawn-commit <dawn_commit>
+$ ./update-sources.sh --dotnet <dotnet_version> --wii-dotnet <wiicompiled_dotnet_version> --qt <qt_version> --dolphin <dolphin_tag> --commit <wheelwizard_commit> --wii-commit <wiicompiled_commit> --nod-commit <nodtool_commit> --dawn-commit <dawn_commit>
 ```
 
 The script will patch all .NET/Qt versions along with the commit
