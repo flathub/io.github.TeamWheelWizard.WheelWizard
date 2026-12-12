@@ -1,6 +1,6 @@
 - type: git
   url: https://github.com/patchzyy/Wiicompiled.git
-  commit: 46a53daf26f000ec8aa12d89dc55b4ac25cf0859
+  commit: d31bdbac0cf802b80c7dfadff760571255bf3707
   dest: Wiicompiled
 - type: file
   path: patches/Wiicompiled/sysroot-tracking.patch
