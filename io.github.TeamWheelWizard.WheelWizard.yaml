@@ -255,7 +255,6 @@ modules:
       no-debuginfo: true
     subdir: Wiicompiled
     build-commands:
-      - git apply ../sysroot-tracking.patch
       - mkdir -p "${FLATPAK_DEST}/extensions/backends/wiicompiled"
       # Set up the sysroot
       - |
