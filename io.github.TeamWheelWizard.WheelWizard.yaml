@@ -401,8 +401,9 @@ modules:
       - install -D -m0644 ../build-env.sh "${FLATPAK_DEST}/extensions/backends/wiicompiled/share/wiicompiled/build-env.sh"
       # Install `cmake` and `ninja`
       - mkdir -p "${FLATPAK_DEST}/extensions/backends/wiicompiled/bin"
-      - cp -aL "$(which cmake)" "${FLATPAK_DEST}/extensions/backends/wiicompiled/bin/cmake"
-      - cp -a /usr/share/cmake* "${FLATPAK_DEST}/extensions/backends/wiicompiled/share/"
+      #- cp -aL "$(which cmake)" "${FLATPAK_DEST}/extensions/backends/wiicompiled/bin/cmake"
+      - cp -a /usr/share/cmake "${FLATPAK_DEST}/extensions/backends/wiicompiled/share/"
+      #- cp -a /usr/share/cmake* "${FLATPAK_DEST}/extensions/backends/wiicompiled/share/"
       - cp -aL "$(which ninja)" "${FLATPAK_DEST}/extensions/backends/wiicompiled/bin/ninja"
       # Build and install the required `nodtool` binary
       - >-
@@ -599,3 +600,31 @@ modules:
         path: io.github.TeamWheelWizard.WheelWizard.Backend.Wiicompiled.metainfo.xml
     modules:
       - ./modules/Wiicompiled/pip/dawn-jinja2-pip-module.yaml
+      # Temporary fix: Build an older CMake version from source
+      # (https://github.com/flathub/io.github.TeamWheelWizard.WheelWizard/pull/85#issuecomment-7824934749)
+      - name: cmake
+        buildsystem: simple
+        build-options:
+          no-debuginfo: true
+        build-commands:
+          - mkdir -p "${FLATPAK_DEST}/extensions/backends/wiicompiled"
+          - >-
+            ./bootstrap
+            --system-zlib
+            --system-curl
+            --system-expat
+            --system-nghttp2
+            --system-zstd
+            --system-libarchive
+            --system-liblzma
+            --system-bzip2
+            --prefix="${FLATPAK_DEST}/extensions/backends/wiicompiled"
+            --parallel="$FLATPAK_BUILDER_N_JOBS"
+          - make -j"$FLATPAK_BUILDER_N_JOBS"
+          - make install
+          - strip "${FLATPAK_DEST}/extensions/backends/wiicompiled/bin/cmake"
+          - rm -rf "${FLATPAK_DEST}/extensions/backends/wiicompiled"/{doc,bin/{ccmake,ctest,cpack},share/{cmake-4.4/Help,vim,emacs,aclocal,bash-completion}}
+        sources:
+          - type: archive
+            url: https://github.com/Kitware/CMake/releases/download/v4.4.6/cmake-4.4.6.tar.gz
+            sha256: 814609883f3d57633ab53defef863f2fcee85ecf6a5f8fe09017dbabe24e102d
