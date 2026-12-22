@@ -8,9 +8,9 @@
     },
     {
         "type": "file",
-        "url": "https://api.nuget.org/v3-flatcontainer/yamldotnet/15.1.2/yamldotnet.15.1.2.nupkg",
-        "sha512": "52e601f1f07e96ca481987734dc1f8a8ed65f2acf9d175d6d286bb70af1eede8d5687a76b2c36d85e0f57d46ac03a9bc9afe0ef796b2f7975c392327a34c8d57",
+        "url": "https://api.nuget.org/v3-flatcontainer/yamldotnet/18.1.2/yamldotnet.18.1.2.nupkg",
+        "sha512": "951d735fb1db2a534cca319767cde8361a9d20187b1ac1b0ed3662d0ee924a652dcbf0044a2fb15a651e4caaf25f4dd9580fa69709b4f9a3ecfe7738ebf25445",
         "dest": "translator-nuget-sources",
-        "dest-filename": "yamldotnet.15.1.2.nupkg"
+        "dest-filename": "yamldotnet.18.1.2.nupkg"
     }
 ]
