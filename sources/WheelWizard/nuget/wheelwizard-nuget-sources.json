@@ -771,10 +771,10 @@
     },
     {
         "type": "file",
-        "url": "https://api.nuget.org/v3-flatcontainer/yamldotnet/17.1.0/yamldotnet.17.1.0.nupkg",
-        "sha512": "3d7463eb51c365452884612439059811c6131d3bce35df4748f3e373f0c9f8e5c175c8f8791d4532d6d2f3a36197d4630b4af7263081167f5f9ef13143f8ddab",
+        "url": "https://api.nuget.org/v3-flatcontainer/yamldotnet/18.1.2/yamldotnet.18.1.2.nupkg",
+        "sha512": "951d735fb1db2a534cca319767cde8361a9d20187b1ac1b0ed3662d0ee924a652dcbf0044a2fb15a651e4caaf25f4dd9580fa69709b4f9a3ecfe7738ebf25445",
         "dest": "nuget-sources",
-        "dest-filename": "yamldotnet.17.1.0.nupkg"
+        "dest-filename": "yamldotnet.18.1.2.nupkg"
     },
     {
         "type": "file",
