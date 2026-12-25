@@ -1,0 +1,19 @@
+diff --git a/Externals/cubeb/CMakeLists.txt b/Externals/cubeb/CMakeLists.txt
+index a07c133013..16e2f457e9 100644
+--- a/Externals/cubeb/CMakeLists.txt
++++ b/Externals/cubeb/CMakeLists.txt
+@@ -22,6 +22,14 @@ if(CARGO_BIN)
+ 	set(BUILD_RUST_LIBS ON)
+ endif()
+ 
++if(FETCHCONTENT_SOURCE_DIR_CUBEB)
++  execute_process(
++    COMMAND ${GIT_EXECUTABLE} apply ${CMAKE_CURRENT_LIST_DIR}/cubeb.patch
++    WORKING_DIRECTORY "${FETCHCONTENT_SOURCE_DIR_CUBEB}"
++    COMMAND_ERROR_IS_FATAL ANY
++  )
++endif()
++
+ FetchContent_MakeAvailable(cubeb)
+ 
+ add_library(cubeb::cubeb ALIAS cubeb)

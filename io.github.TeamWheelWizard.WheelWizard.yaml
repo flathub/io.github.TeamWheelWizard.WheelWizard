@@ -100,7 +100,8 @@ modules:
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DCMAKE_INSTALL_PREFIX=/app/extensions/backends/dolphin-emu
-      - -DENABLE_ALSA=OFF
+      - -DFETCHCONTENT_SOURCE_DIR_CUBEB=../cubeb
+      - -DFETCHCONTENT_SOURCE_DIR_MGBA=../mgba
       - -DENABLE_SDL=ON
       - -DENABLE_EVDEV=ON
       - -DDISTRIBUTOR=Flathub
