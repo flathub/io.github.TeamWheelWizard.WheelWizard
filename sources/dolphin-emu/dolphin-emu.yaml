@@ -1,7 +1,7 @@
 - type: git
   url: https://github.com/dolphin-emu/dolphin.git
-  tag: "2609b"
-  commit: 3a5b3743b18da3e8f04cbc44f20dc50fbd3a9ef3
+  tag: "2612"
+  commit: 66e461847b41a53e2d8804d6672d61c356ea96af
   x-checker-data:
     type: json
     url: https://dolphin-emu.org/update/latest/beta
@@ -13,3 +13,12 @@
   paths:
     - patches/dolphin-emu/no-dirty-version.patch
     - patches/dolphin-emu/dolphin-emu-wrapper.patch
+    - patches/dolphin-emu/cubeb.patch
+- type: git
+  url: https://github.com/mozilla/cubeb.git
+  commit: dcd7cddafa4b95776cf5d117549ad58e17f23764
+  dest: cubeb
+- type: git
+  url: https://github.com/mgba-emu/mgba.git
+  commit: 0b40863f64d0940f333fa1c638e75f86f8a26a33
+  dest: mgba
