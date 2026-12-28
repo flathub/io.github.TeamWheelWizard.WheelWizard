@@ -1,4 +1,4 @@
 - type: git
   url: https://github.com/patchzyy/Wiicompiled.git
-  commit: d65246d6292569ad8c3127fb856177a7503ece4b
+  commit: 290b3fa56f95edda5fa802e0c5a8ac979da8e774
   dest: Wiicompiled
